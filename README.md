@@ -1,22 +1,22 @@
 # Website
 
-Version compilée de **[picselvaot.fr](https://picselvaot.fr)**, le portfolio d'Axelle Viandier (PicselVaot) :
-projets, parcours, CV.
+Built version of **[picselvaot.fr](https://picselvaot.fr)**, the portfolio of Axelle Viandier (PicselVaot):
+projects, background, résumé.
 
-Ce dépôt contient uniquement le résultat du build (Vite) : HTML, CSS et JavaScript minifiés, images et CV.
-Il est **généré automatiquement**, ne le modifiez pas à la main. Les sources sont dans un dépôt privé, et le site
-est hébergé chez OVH.
+This repository only holds the build output (Vite): minified HTML, CSS and JavaScript, images and résumé.
+It is **generated automatically**, do not edit it by hand. The sources live in a private repository, and the site is
+hosted by OVH.
 
-## Contenu
+## Contents
 
-| Fichier | Rôle |
+| File | Purpose |
 |---|---|
-| `index.html`, `assets/`, `theme-init.js` | Le site (`theme-init.js` applique le thème clair ou sombre avant l'affichage) |
-| `CV_Axelle_Viandier.pdf` | CV téléchargeable |
-| `images/`, `og-image.png`, `favicon.svg`, `apple-touch-icon.png` | Images, aperçu pour les réseaux sociaux, icônes |
-| `robots.txt`, `sitemap.xml` | Référencement |
-| `.htaccess` | Configuration Apache (OVH) |
+| `index.html`, `assets/`, `theme-init.js` | The site (`theme-init.js` applies the light or dark theme before the first paint) |
+| `CV_Axelle_Viandier.pdf` | Downloadable résumé |
+| `images/`, `og-image.png`, `favicon.svg`, `apple-touch-icon.png` | Images, social preview, icons |
+| `robots.txt`, `sitemap.xml` | Search engines |
+| `.htaccess` | Apache configuration (OVH) |
 
 ## Contact
 
-Remarque ou problème sur le site : [ouvrir une issue](https://github.com/PicselVaot/Website/issues).
+Feedback or a problem with the site: [open an issue](https://github.com/PicselVaot/Website/issues).
