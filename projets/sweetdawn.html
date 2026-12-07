@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://raw.githubusercontent.com; frame-src 'self'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SweetDawn · Axelle Viandier</title>
+    <meta name="description" content="Démon écrit en C pour contrôler les simulateurs d'aube AML005 via Bluetooth, avec un état partagé et une intégration CLI, GUI et MQTT.">
+    <meta name="author" content="Axelle Viandier">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#05080d" media="(prefers-color-scheme: dark)">
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <!-- Aperçu lors du partage (LinkedIn, Discord, etc.) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Axelle Viandier">
+    <meta property="og:title" content="SweetDawn · Axelle Viandier">
+    <meta property="og:description" content="Démon écrit en C pour contrôler les simulateurs d'aube AML005 via Bluetooth, avec un état partagé et une intégration CLI, GUI et MQTT.">
+    <meta property="og:url" content="https://picselvaot.fr/projets/sweetdawn">
+    <meta property="og:image" content="https://picselvaot.fr/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Données structurées pour les moteurs de recherche -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Axelle Viandier",
+      "alternateName": "Picsel",
+      "url": "https://picselvaot.fr",
+      "jobTitle": "Étudiante en licence informatique, option CAPES NSI",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Villeneuve-d'Ascq",
+        "addressCountry": "FR"
+      },
+      "sameAs": [
+        "https://github.com/PicselVaot",
+        "https://www.linkedin.com/in/axelle-viandier/",
+        "https://www.instagram.com/picsel._/",
+        "https://soundcloud.com/picsel_vaot"
+      ]
+    }
+    </script>
+
+    <!-- Applique le thème avant l'affichage pour éviter le flash blanc -->
+    <script src="/theme-init.js"></script>
+    <script type="module" crossorigin="" src="/assets/index-CdsLMpnh.js"></script>
+    <link rel="stylesheet" crossorigin="" href="/assets/index-BjLiBVXm.css">
+  <link rel="canonical" href="https://picselvaot.fr/projets/sweetdawn"><script id="page-jsonld" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"SweetDawn","description":"Démon écrit en C pour contrôler les simulateurs d'aube AML005 via Bluetooth, avec un état partagé et une intégration CLI, GUI et MQTT.","author":{"@type":"Person","@id":"https://picselvaot.fr/#person","name":"Axelle Viandier","alternateName":["Picsel","PicselVaot"],"url":"https://picselvaot.fr/","sameAs":["https://art.picselvaot.fr/","https://github.com/PicselVaot","https://www.linkedin.com/in/axelle-viandier/","https://soundcloud.com/picsel_vaot","https://www.instagram.com/picsel._/"]},"isPartOf":{"@type":"WebSite","@id":"https://picselvaot.fr/#website","name":"Axelle Viandier · Portfolio informatique","url":"https://picselvaot.fr/","inLanguage":"fr","author":{"@id":"https://picselvaot.fr/#person"}},"codeRepository":"https://github.com/PicselVaot/SweetDawn","sameAs":["https://github.com/PicselVaot/SweetDawn"],"keywords":"C, Rétro-ingénierie, Bluetooth, MQTT, IPC","url":"https://picselvaot.fr/projets/sweetdawn"}</script></head>
+
+  <body>
+    <div id="app">
+    <a class="skip-link" href="#main">Aller au contenu</a>
+
+    <header class="site-header">
+      <nav class="navbar" aria-label="Navigation principale">
+        <a class="brand" href="/" data-link="">
+  <svg class="logo" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="logo-gradient" gradientUnits="userSpaceOnUse" x1="0" y1="15" x2="0" y2="86">
+        <stop offset="0" stop-color="#ECCD00"></stop>
+        <stop offset="1" stop-color="#E28C00"></stop>
+      </linearGradient>
+    </defs>
+    <path d="M20 15 L50 86 L80 15" fill="none" stroke="url(#logo-gradient)" stroke-width="13" stroke-linejoin="miter" stroke-miterlimit="10"></path>
+    <path d="M29 41 H71" stroke="url(#logo-gradient)" stroke-width="11"></path>
+  </svg>
+<span>Axelle Viandier</span></a>
+
+        <div class="nav-links"><a href="/" data-link="">Accueil</a><a href="/projets" data-link="" aria-current="page">Projets</a><a href="/cv" data-link="">CV</a></div>
+
+        <div class="nav-actions">
+          <button id="theme-toggle" type="button" aria-label="Passer au thème sombre">☀️</button>
+          <button id="menu-toggle" class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">☰</button>
+        </div>
+      </nav>
+
+      <div id="mobile-menu" class="mobile-menu"><a href="/" data-link="">Accueil</a><a href="/projets" data-link="" aria-current="page">Projets</a><a href="/cv" data-link="">CV</a></div>
+    </header>
+
+    <main id="main" tabindex="-1"><div class="page">
+      <article class="project-page">
+        
+    <a class="btn back-btn" href="/projets" data-link="">
+      ← Retour aux projets
+    </a>
+  
+
+        <header class="project-header">
+          
+    <div class="project-cover thumb-placeholder" aria-hidden="true">
+      S
+    </div>
+  
+          <div>
+            <h1 class="project-title">SweetDawn</h1>
+            <p class="project-desc">Démon écrit en C pour contrôler les simulateurs d'aube AML005 via Bluetooth, avec un état partagé et une intégration CLI, GUI et MQTT.</p>
+          </div>
+        </header>
+
+        <ul class="tags" aria-label="Technologies"><li class="tag">C</li><li class="tag">Rétro-ingénierie</li><li class="tag">Bluetooth</li><li class="tag">MQTT</li><li class="tag">IPC</li></ul>
+
+        
+              <section class="project-section">
+                <h2>Liens</h2>
+                <div class="project-links">
+        <a class="btn" href="https://github.com/PicselVaot/SweetDawn" target="_blank" rel="noopener noreferrer">
+          GitHub ↗
+        </a>
+      </div>
+              </section>
+            
+
+        
+
+        
+              <section class="project-section">
+                <h2>Documentation</h2>
+                <div id="project-readme" class="project-readme" aria-live="polite"><h3>SweetDawn</h3>
+<p><strong>Control the AML005 sunrise alarm clock from Linux, over Bluetooth.</strong></p>
+<h4>Why</h4>
+<p>The AML005 is a sunrise alarm clock: a lamp that brightens slowly before the alarm, a coloured mood light, an FM radio and a Bluetooth speaker. Out of the box, it is driven by its buttons and by an Android app, over Bluetooth, one phone at a time.</p>
+<p>SweetDawn takes the phone out of the loop. It runs on a Raspberry Pi next to the device and makes the AML005 part of the home: set the alarm from Home Assistant, turn the light on from a browser, change the radio station with an old infrared remote, react in automations when the alarm rings.</p>
+<p>There was no documentation of the device: its Bluetooth protocol was recovered from the original app and checked on the device, command by command. It is documented in <a href="https://github.com/PicselVaot/SweetDawn/blob/main/docs/PROTOCOL.md" target="_blank" rel="noopener noreferrer">docs/PROTOCOL.md</a>, including things the app itself never did, such as tuning the radio to a given frequency.</p>
+<h4>What it does</h4>
+<ul>
+<li><strong>Every function of the device</strong>: light, mood light (colour and scenes), FM radio, both alarms with their sunrise, display settings, Bluetooth speaker.</li>
+<li><strong>A service that stays connected</strong>: one Bluetooth connection, kept open and re-established on its own; the AML005 clock is kept on time.</li>
+<li><strong>Many ways to control it, at the same time</strong>: a command-line client, a web page, Home Assistant (MQTT discovery), an infrared remote, or your own program.</li>
+<li><strong>Live</strong>: alarm ringing, sunrise, snooze, a light changed with a button or the gesture sensor… every client knows at once.</li>
+<li><strong>Careful</strong>: every value is checked before anything reaches the device; tests run against a simulated AML005.</li>
+</ul>
+<h4>How it works</h4>
+<pre><code class="language-text">                       AML005
+                         │ Bluetooth (RFCOMM)
+               ┌─────────┴─────────┐
+               │ SweetDawn service │  owns the connection, tracks the state,
+               │   (C, systemd)    │  validates and runs commands
+               └─────────┬─────────┘
+                         │ JSON over a Unix socket (and HTTP)
+   ┌─────────────┬───────┴──────┬───────────────┬────────────────┐
+sweetdawn-ctl  web page    MQTT bridge    infrared remote   your program
+                                │
+                         Home Assistant
+</code></pre>
+<p>The AML005 accepts a single connection: only the service talks to it, and every client goes through the service.</p>
+<h4>Getting started</h4>
+<pre><code class="language-bash">git clone https://github.com/PicselVaot/SweetDawn.git &amp;&amp; cd SweetDawn
+make &amp;&amp; make test
+cp config/aml.example.json config/aml.json     # the Bluetooth address of your AML005
+make install-service
+sweetdawn-ctl status
+</code></pre>
+<p>The full step-by-step guide is in the <strong><a href="https://github.com/PicselVaot/SweetDawn/wiki" target="_blank" rel="noopener noreferrer">wiki</a></strong>.</p>
+<h4>Documentation</h4>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/PicselVaot/SweetDawn/wiki/Installation" target="_blank" rel="noopener noreferrer">Installation</a></td>
+<td>from a fresh Raspberry Pi to the running service</td>
+</tr>
+<tr>
+<td><a href="https://github.com/PicselVaot/SweetDawn/wiki/Command-line-and-service" target="_blank" rel="noopener noreferrer">Command line and service</a></td>
+<td><code>sweetdawn-ctl</code>, the service, the AML clock</td>
+</tr>
+<tr>
+<td><a href="https://github.com/PicselVaot/SweetDawn/wiki/Home-Assistant" target="_blank" rel="noopener noreferrer">Home Assistant</a></td>
+<td>the MQTT bridge and its entities</td>
+</tr>
+<tr>
+<td><a href="https://github.com/PicselVaot/SweetDawn/wiki/Web-page" target="_blank" rel="noopener noreferrer">Web page</a></td>
+<td>the built-in control page</td>
+</tr>
+<tr>
+<td><a href="https://github.com/PicselVaot/SweetDawn/wiki/Infrared-remote" target="_blank" rel="noopener noreferrer">Infrared remote</a></td>
+<td>use any remote: receivers, learning keys, actions</td>
+</tr>
+<tr>
+<td><a href="https://github.com/PicselVaot/SweetDawn/wiki/Radio" target="_blank" rel="noopener noreferrer">Radio</a></td>
+<td>direct tuning and presets</td>
+</tr>
+<tr>
+<td><a href="https://github.com/PicselVaot/SweetDawn/wiki/IPC-protocol" target="_blank" rel="noopener noreferrer">IPC protocol</a></td>
+<td>write your own client</td>
+</tr>
+<tr>
+<td><a href="https://github.com/PicselVaot/SweetDawn/wiki/Troubleshooting" target="_blank" rel="noopener noreferrer">Troubleshooting</a></td>
+<td>when something does not work</td>
+</tr>
+<tr>
+<td><a href="https://github.com/PicselVaot/SweetDawn/wiki/Development" target="_blank" rel="noopener noreferrer">Development</a></td>
+<td>code structure, tests, exploring the protocol</td>
+</tr>
+<tr>
+<td><a href="https://github.com/PicselVaot/SweetDawn/blob/main/docs/COMMANDS.md" target="_blank" rel="noopener noreferrer">docs/COMMANDS.md</a></td>
+<td>every command, with its values and limits</td>
+</tr>
+<tr>
+<td><a href="https://github.com/PicselVaot/SweetDawn/blob/main/docs/PROTOCOL.md" target="_blank" rel="noopener noreferrer">docs/PROTOCOL.md</a></td>
+<td>the AML005 Bluetooth protocol</td>
+</tr>
+</tbody></table>
+<h4>License</h4>
+<p>SweetDawn is free software under the <strong>GNU General Public License v3.0</strong>: you may use, study, modify and share it; if you distribute it, modified or not, you must do so under the same license, with its source code. See <a href="https://github.com/PicselVaot/SweetDawn/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>.</p>
+</div>
+              </section>
+            
+
+        
+    <a class="btn back-btn" href="/projets" data-link="">
+      ← Retour aux projets
+    </a>
+  
+      </article>
+    </div></main>
+
+    <footer class="site-footer">
+      <div class="footer-info">
+        <p>© 2026 Axelle Viandier · <a href="https://art.picselvaot.fr">Créations ↗</a> · <a href="/mentions-legales" data-link="">Mentions légales</a> <a class="footer-coffee" href="/coffee" rel="nofollow" title="Un café ?" aria-label="Demander un café">☕</a></p>
+        <p class="footer-version" title="Version en ligne (dernier commit)"></p>
+      </div>
+      <div class="footer-links">
+    <a href="mailto:picselvaot@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/axelle-viandier/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    <a href="https://github.com/PicselVaot" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <a href="https://www.instagram.com/picsel._/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+    <a href="https://soundcloud.com/picsel_vaot" target="_blank" rel="noopener noreferrer">SoundCloud ↗</a>
+  </div>
+    </footer>
+  </div>
+  
+
+</body></html>

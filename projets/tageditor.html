@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://raw.githubusercontent.com; frame-src 'self'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TagEditor · Axelle Viandier</title>
+    <meta name="description" content="Éditeur de tags audio pour Linux, inspiré de Mp3tag : édition par lot, pochettes, conversions tag ↔ nom de fichier, import depuis MusicBrainz, Discogs, Deezer et iTunes.">
+    <meta name="author" content="Axelle Viandier">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#05080d" media="(prefers-color-scheme: dark)">
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <!-- Aperçu lors du partage (LinkedIn, Discord, etc.) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Axelle Viandier">
+    <meta property="og:title" content="TagEditor · Axelle Viandier">
+    <meta property="og:description" content="Éditeur de tags audio pour Linux, inspiré de Mp3tag : édition par lot, pochettes, conversions tag ↔ nom de fichier, import depuis MusicBrainz, Discogs, Deezer et iTunes.">
+    <meta property="og:url" content="https://picselvaot.fr/projets/tageditor">
+    <meta property="og:image" content="https://picselvaot.fr/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Données structurées pour les moteurs de recherche -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Axelle Viandier",
+      "alternateName": "Picsel",
+      "url": "https://picselvaot.fr",
+      "jobTitle": "Étudiante en licence informatique, option CAPES NSI",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Villeneuve-d'Ascq",
+        "addressCountry": "FR"
+      },
+      "sameAs": [
+        "https://github.com/PicselVaot",
+        "https://www.linkedin.com/in/axelle-viandier/",
+        "https://www.instagram.com/picsel._/",
+        "https://soundcloud.com/picsel_vaot"
+      ]
+    }
+    </script>
+
+    <!-- Applique le thème avant l'affichage pour éviter le flash blanc -->
+    <script src="/theme-init.js"></script>
+    <script type="module" crossorigin="" src="/assets/index-CdsLMpnh.js"></script>
+    <link rel="stylesheet" crossorigin="" href="/assets/index-BjLiBVXm.css">
+  <link rel="canonical" href="https://picselvaot.fr/projets/tageditor"><script id="page-jsonld" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"TagEditor","description":"Éditeur de tags audio pour Linux, inspiré de Mp3tag : édition par lot, pochettes, conversions tag ↔ nom de fichier, import depuis MusicBrainz, Discogs, Deezer et iTunes.","author":{"@type":"Person","@id":"https://picselvaot.fr/#person","name":"Axelle Viandier","alternateName":["Picsel","PicselVaot"],"url":"https://picselvaot.fr/","sameAs":["https://art.picselvaot.fr/","https://github.com/PicselVaot","https://www.linkedin.com/in/axelle-viandier/","https://soundcloud.com/picsel_vaot","https://www.instagram.com/picsel._/"]},"isPartOf":{"@type":"WebSite","@id":"https://picselvaot.fr/#website","name":"Axelle Viandier · Portfolio informatique","url":"https://picselvaot.fr/","inLanguage":"fr","author":{"@id":"https://picselvaot.fr/#person"}},"codeRepository":"https://github.com/PicselVaot/TagEditor","sameAs":["https://github.com/PicselVaot/TagEditor"],"keywords":"C++17, Qt 6, TagLib, Linux","url":"https://picselvaot.fr/projets/tageditor"}</script></head>
+
+  <body>
+    <div id="app">
+    <a class="skip-link" href="#main">Aller au contenu</a>
+
+    <header class="site-header">
+      <nav class="navbar" aria-label="Navigation principale">
+        <a class="brand" href="/" data-link="">
+  <svg class="logo" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="logo-gradient" gradientUnits="userSpaceOnUse" x1="0" y1="15" x2="0" y2="86">
+        <stop offset="0" stop-color="#ECCD00"></stop>
+        <stop offset="1" stop-color="#E28C00"></stop>
+      </linearGradient>
+    </defs>
+    <path d="M20 15 L50 86 L80 15" fill="none" stroke="url(#logo-gradient)" stroke-width="13" stroke-linejoin="miter" stroke-miterlimit="10"></path>
+    <path d="M29 41 H71" stroke="url(#logo-gradient)" stroke-width="11"></path>
+  </svg>
+<span>Axelle Viandier</span></a>
+
+        <div class="nav-links"><a href="/" data-link="">Accueil</a><a href="/projets" data-link="" aria-current="page">Projets</a><a href="/cv" data-link="">CV</a></div>
+
+        <div class="nav-actions">
+          <button id="theme-toggle" type="button" aria-label="Passer au thème sombre">☀️</button>
+          <button id="menu-toggle" class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">☰</button>
+        </div>
+      </nav>
+
+      <div id="mobile-menu" class="mobile-menu"><a href="/" data-link="">Accueil</a><a href="/projets" data-link="" aria-current="page">Projets</a><a href="/cv" data-link="">CV</a></div>
+    </header>
+
+    <main id="main" tabindex="-1"><div class="page">
+      <article class="project-page">
+        
+    <a class="btn back-btn" href="/projets" data-link="">
+      ← Retour aux projets
+    </a>
+  
+
+        <header class="project-header">
+          
+    <div class="project-cover thumb-placeholder" aria-hidden="true">
+      T
+    </div>
+  
+          <div>
+            <h1 class="project-title">TagEditor</h1>
+            <p class="project-desc">Éditeur de tags audio pour Linux, inspiré de Mp3tag : édition par lot, pochettes, conversions tag ↔ nom de fichier, import depuis MusicBrainz, Discogs, Deezer et iTunes.</p>
+          </div>
+        </header>
+
+        <ul class="tags" aria-label="Technologies"><li class="tag">C++17</li><li class="tag">Qt 6</li><li class="tag">TagLib</li><li class="tag">Linux</li></ul>
+
+        
+              <section class="project-section">
+                <h2>Liens</h2>
+                <div class="project-links">
+        <a class="btn" href="https://github.com/PicselVaot/TagEditor" target="_blank" rel="noopener noreferrer">
+          GitHub ↗
+        </a>
+      </div>
+              </section>
+            
+
+        
+
+        
+              <section class="project-section">
+                <h2>Documentation</h2>
+                <div id="project-readme" class="project-readme" aria-live="polite"><h3>TagEditor</h3>
+<p>Audio tag editor for Linux, inspired by Mp3tag. Written in C++17 with Qt 6 and TagLib 2, with a native look on
+KDE/Plasma.</p>
+<blockquote>
+<p>The user interface is currently in <strong>French</strong> only (a language system is planned, see <a href="https://github.com/PicselVaot/TagEditor/blob/main/TODO.md" target="_blank" rel="noopener noreferrer">TODO.md</a>). Menu and button labels below are quoted as they appear in the
+application, with a translation.</p>
+</blockquote>
+<h4>Features</h4>
+<ul>
+<li><strong>Formats</strong>: MP3, MP2, FLAC, Ogg Vorbis, Opus, Speex, M4A/AAC/ALAC, MP4, WMA/ASF, WAV, AIFF, APE, WavPack,
+Musepack, TTA, DSD (DSF/DFF) and tracker modules (MOD/XM/IT/S3M): every format TagLib supports</li>
+<li><strong>Tag panel</strong> on the left, sortable and filterable file list on the right</li>
+<li><strong>Batch editing</strong>: select several files; differing values show <code>&lt;conserver&gt;</code> (keep), and <code>&lt;vide&gt;</code> (empty) clears the field</li>
+<li>Panel fields accept <strong>format strings</strong>: typing <code>$caps(%title%)</code> in the title field applies it to every file</li>
+<li><strong>Cover art</strong>: display, add (file, drag and drop, clipboard), extract, remove</li>
+<li><strong>Convert</strong>: tag → filename (Alt+1), filename → tag (Alt+2), tag → tag (Alt+5), auto numbering (Ctrl+K)</li>
+<li><strong>Actions</strong>: replace (with regular expressions), change case, extended tags (all fields, Alt+T), remove tags</li>
+<li><strong>Album library</strong> (right panel, F9): prepare an album once (tags, cover, track list), then apply it to one or
+more files with a double-click. Files are matched to tracks automatically (by title, filename, then number), and
+the match can be corrected before writing. Albums are created by hand, from already tagged files
+(Ctrl+Shift+N) or by online import.</li>
+<li><strong>Online databases</strong> (Ctrl+I): <strong>MusicBrainz</strong>, <strong>Discogs</strong>, <strong>Deezer</strong> and <strong>iTunes / Apple Music</strong>, with
+thumbnails, track list and large cover art (up to 1200 px). Each result shows its <strong>barcode</strong> (EAN/UPC) and
+<strong>catalog number</strong> when the database provides them. Entering a barcode instead of a title finds the exact edition
+(MusicBrainz, Discogs, Deezer, iTunes). These identifiers are kept in the album and written to the BARCODE /
+CATALOGNUMBER tags.</li>
+<li><strong>Source medium</strong> (standard MEDIA tag, TMED frame in MP3): CD, Digital, Vinyl, Cassette, SACD… Filled in
+automatically on import (medium from MusicBrainz / Discogs, "Digital" for Deezer and iTunes, "CD" for a rip),
+editable in the tag panel and the album editors. "Vinyl" and "Vinyle" are treated as the same when merging.</li>
+<li><strong>Multiple album selection</strong> (Ctrl/Shift + click, Ctrl+A) in the panel and the manager: right-click →
+"Provenance ▸ CD" for all of them, or "Modifier les N albums…" (edit the N albums) to change medium, artist,
+year, genre, label or rating at once (<code>&lt;conserver&gt;</code> / <code>&lt;vide&gt;</code> as for files). Linked files are updated.</li>
+<li><strong>JSON export</strong> (Albums menu, manager toolbar or right-click): albums grouped as
+<code>{ "CD": { "Artist": ["Album", …] }, "Digital": {…} }</code>, sorted, without duplicates. Exports the selection when
+several albums are selected, otherwise the whole library.</li>
+<li><strong>Home Assistant (Discothèque integration)</strong>: Preferences → "Synchroniser les albums possédés avec Home Assistant"
+(sync owned albums with Home Assistant). Every owned album (at least one linked file) is copied to
+<code>discotheque.json</code> (<code>bibliotheque</code> section, by medium then artist) a few seconds after each change, following the
+integration's procedure: re-read just before writing, <code>.bak</code> copy, atomic write, then <code>update_entity</code> if a token
+is set (waiting for a running Discogs sync to finish). The sync goes both ways: albums that exist only in Home
+Assistant (vinyls, cassettes, purchases confirmed in HA…) are imported into TagEditor as "owned without a file",
+and TagEditor then becomes the reference (renaming, changing the medium or deleting an album is reflected there).
+The wishlist, unknown fields, Discogs ids and the file's order are preserved. Home Assistant's <code>config</code> share must
+be mounted, for example in <code>/etc/fstab</code>:
+<code>//&lt;home-assistant&gt;/config /mnt/HomeAssistant cifs credentials=&lt;credentials file&gt;,vers=3.0,_netdev,nofail,iocharset=utf8,uid=1000,gid=1000 0 0</code></li>
+<li><strong>Sorting</strong> of albums (artist, title, year, completion, barcode, catalog number, medium…) and of online search
+results (click a column header or "Trier par", sort by).</li>
+<li><strong>Albums know their files</strong>: when a folder is opened, each unknown album is added to the library (can be turned
+off in Preferences). Each track remembers its file, even after a rename. Missing tracks (e.g. "3/12" without the
+others) give a <strong>completion percentage</strong>. Editing an album rewrites the tags of all its files. "Compléter depuis
+Internet" (complete from the Internet) fetches the full track list.</li>
+<li><strong>Album manager</strong> (Ctrl+B): a dedicated window to edit a whole album (info, cover, discs, titles, artists,
+numbers, linked files), <strong>merge duplicates</strong> (detected automatically) and <strong>complete from a database</strong>. Only real
+differences are asked about: an identical value or an empty field on one side raises no question. <strong>Ctrl+A then
+Ctrl+I</strong> completes every selected album, one by one (best match preselected, "Passer cet album" to skip). Saving
+updates the tags of the album's files.</li>
+<li><strong>Audio CD import</strong> (Ctrl+Shift+I): automatic recognition through MusicBrainz (disc id), otherwise online search,
+pick from the library or create by hand. Rips to FLAC, MP3, Opus, Ogg Vorbis, AAC, ALAC, WavPack or WAV, in the
+folder and with the naming pattern of your choice, with tags and cover. Requires <code>ffmpeg</code>.</li>
+<li>Unlimited <strong>undo/redo</strong>; nothing is written to disk before <strong>Ctrl+S</strong></li>
+<li>CSV export and M3U playlist, move to trash, ID3v2.3 or v2.4</li>
+</ul>
+<h5>Format syntax</h5>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Fields</td>
+<td><code>%artist%</code> <code>%title%</code> <code>%album%</code> <code>%year%</code> <code>%track%</code> <code>%disc%</code> <code>%albumartist%</code> <code>%genre%</code></td>
+</tr>
+<tr>
+<td>Special</td>
+<td><code>%_filename%</code> <code>%_ext%</code> <code>%_directory%</code> <code>%_parent_directory%</code> <code>%_length%</code> <code>%_bitrate%</code></td>
+</tr>
+<tr>
+<td>Functions</td>
+<td><code>$num(%track%,2)</code> <code>$caps(x)</code> <code>$upper(x)</code> <code>$lower(x)</code> <code>$left(x,n)</code> <code>$replace(x,a,b)</code> <code>$regexp(x,pattern,repl)</code> <code>$if(x,then,else)</code> <code>$if2(a,b)</code> <code>$trim(x)</code></td>
+</tr>
+<tr>
+<td>Literal</td>
+<td><code>'(live)'</code></td>
+</tr>
+<tr>
+<td>Subfolder</td>
+<td><code>%albumartist%/%year% - %album%/$num(%track%,2) - %title%</code></td>
+</tr>
+</tbody></table>
+<h5>Discogs</h5>
+<p>Discogs search works without an account. A free <strong>personal token</strong> (discogs.com → Settings → Developers), pasted in
+<em>Édition → Préférences</em> (Edit → Preferences), adds thumbnails to the results and raises the request limit.</p>
+<p>Library albums are stored in <code>~/.local/share/TagEditor/TagEditor/albums/</code> (one <code>.json</code> file and one cover per album,
+easy to back up or sync).</p>
+<h4>Building</h4>
+<pre><code class="language-bash">sudo apt install build-essential cmake qt6-base-dev libtag-dev ffmpeg
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j$(nproc)
+./build/tageditor            # or: ./build/tageditor ~/Music/Album
+</code></pre>
+<h4>Installation</h4>
+<p><strong>For your user (no password needed)</strong>: <code>TagEditor</code> command in the terminal, icon in the application menu, "Open
+with" in Dolphin.</p>
+<pre><code class="language-bash">cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$HOME/.local
+cmake --build build -j$(nproc)
+cmake --install build
+kbuildsycoca6          # refreshes the KDE menu
+</code></pre>
+<p>Uninstall: <code>xargs rm -v &lt; build/install_manifest.txt</code></p>
+<p><strong>System-wide (.deb package)</strong>:</p>
+<pre><code class="language-bash">cd build &amp;&amp; cpack -G DEB
+sudo apt install ./tageditor_0.1.0_amd64.deb      # uninstall: sudo apt remove tageditor
+</code></pre>
+<h4>Shortcuts</h4>
+<table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ctrl+D / Ctrl+Shift+D</td>
+<td>Open / add a folder</td>
+</tr>
+<tr>
+<td>Ctrl+S</td>
+<td>Save</td>
+</tr>
+<tr>
+<td>Ctrl+Z / Ctrl+Shift+Z</td>
+<td>Undo / redo</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>Edit cell</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>Reload from disk</td>
+</tr>
+<tr>
+<td>Ctrl+F</td>
+<td>Filter</td>
+</tr>
+<tr>
+<td>Ctrl+I</td>
+<td>Search the album online and apply it (several albums selected: one by one)</td>
+</tr>
+<tr>
+<td>Ctrl+B</td>
+<td>Album manager</td>
+</tr>
+<tr>
+<td>F9</td>
+<td>Show/hide the album library</td>
+</tr>
+<tr>
+<td>Ctrl+Shift+A</td>
+<td>Apply the album chosen in the library</td>
+</tr>
+<tr>
+<td>Ctrl+Shift+N</td>
+<td>Create an album from the selection</td>
+</tr>
+<tr>
+<td>Enter (in the panel)</td>
+<td>Apply the field to the selected files</td>
+</tr>
+<tr>
+<td>Double-click</td>
+<td>Play the file</td>
+</tr>
+<tr>
+<td>Del / Shift+Del</td>
+<td>Remove from the list / move to trash</td>
+</tr>
+</tbody></table>
+<h4>License</h4>
+<p>GPLv3, see <a href="https://github.com/PicselVaot/TagEditor/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>.</p>
+</div>
+              </section>
+            
+
+        
+    <a class="btn back-btn" href="/projets" data-link="">
+      ← Retour aux projets
+    </a>
+  
+      </article>
+    </div></main>
+
+    <footer class="site-footer">
+      <div class="footer-info">
+        <p>© 2026 Axelle Viandier · <a href="https://art.picselvaot.fr">Créations ↗</a> · <a href="/mentions-legales" data-link="">Mentions légales</a> <a class="footer-coffee" href="/coffee" rel="nofollow" title="Un café ?" aria-label="Demander un café">☕</a></p>
+        <p class="footer-version" title="Version en ligne (dernier commit)"></p>
+      </div>
+      <div class="footer-links">
+    <a href="mailto:picselvaot@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/axelle-viandier/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    <a href="https://github.com/PicselVaot" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <a href="https://www.instagram.com/picsel._/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+    <a href="https://soundcloud.com/picsel_vaot" target="_blank" rel="noopener noreferrer">SoundCloud ↗</a>
+  </div>
+    </footer>
+  </div>
+  
+
+</body></html>

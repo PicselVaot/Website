@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://raw.githubusercontent.com; frame-src 'self'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tyradex · Axelle Viandier</title>
+    <meta name="description" content="Interface Python pour l'API web Tyradex, qui fournit les données des Pokémon.">
+    <meta name="author" content="Axelle Viandier">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#05080d" media="(prefers-color-scheme: dark)">
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <!-- Aperçu lors du partage (LinkedIn, Discord, etc.) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Axelle Viandier">
+    <meta property="og:title" content="Tyradex · Axelle Viandier">
+    <meta property="og:description" content="Interface Python pour l'API web Tyradex, qui fournit les données des Pokémon.">
+    <meta property="og:url" content="https://picselvaot.fr/projets/tyradex">
+    <meta property="og:image" content="https://picselvaot.fr/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Données structurées pour les moteurs de recherche -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Axelle Viandier",
+      "alternateName": "Picsel",
+      "url": "https://picselvaot.fr",
+      "jobTitle": "Étudiante en licence informatique, option CAPES NSI",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Villeneuve-d'Ascq",
+        "addressCountry": "FR"
+      },
+      "sameAs": [
+        "https://github.com/PicselVaot",
+        "https://www.linkedin.com/in/axelle-viandier/",
+        "https://www.instagram.com/picsel._/",
+        "https://soundcloud.com/picsel_vaot"
+      ]
+    }
+    </script>
+
+    <!-- Applique le thème avant l'affichage pour éviter le flash blanc -->
+    <script src="/theme-init.js"></script>
+    <script type="module" crossorigin="" src="/assets/index-CdsLMpnh.js"></script>
+    <link rel="stylesheet" crossorigin="" href="/assets/index-BjLiBVXm.css">
+  <link rel="canonical" href="https://picselvaot.fr/projets/tyradex"><script id="page-jsonld" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Tyradex","description":"Interface Python pour l'API web Tyradex, qui fournit les données des Pokémon.","author":{"@type":"Person","@id":"https://picselvaot.fr/#person","name":"Axelle Viandier","alternateName":["Picsel","PicselVaot"],"url":"https://picselvaot.fr/","sameAs":["https://art.picselvaot.fr/","https://github.com/PicselVaot","https://www.linkedin.com/in/axelle-viandier/","https://soundcloud.com/picsel_vaot","https://www.instagram.com/picsel._/"]},"isPartOf":{"@type":"WebSite","@id":"https://picselvaot.fr/#website","name":"Axelle Viandier · Portfolio informatique","url":"https://picselvaot.fr/","inLanguage":"fr","author":{"@id":"https://picselvaot.fr/#person"}},"codeRepository":"https://github.com/PicselVaot/Tyradex","sameAs":["https://pypi.org/project/Tyradex/","https://github.com/PicselVaot/Tyradex"],"keywords":"Python, Bibliothèque, PyPI, API REST","image":"https://picselvaot.fr/images/logo_tyradex.webp","url":"https://picselvaot.fr/projets/tyradex"}</script></head>
+
+  <body>
+    <div id="app">
+    <a class="skip-link" href="#main">Aller au contenu</a>
+
+    <header class="site-header">
+      <nav class="navbar" aria-label="Navigation principale">
+        <a class="brand" href="/" data-link="">
+  <svg class="logo" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="logo-gradient" gradientUnits="userSpaceOnUse" x1="0" y1="15" x2="0" y2="86">
+        <stop offset="0" stop-color="#ECCD00"></stop>
+        <stop offset="1" stop-color="#E28C00"></stop>
+      </linearGradient>
+    </defs>
+    <path d="M20 15 L50 86 L80 15" fill="none" stroke="url(#logo-gradient)" stroke-width="13" stroke-linejoin="miter" stroke-miterlimit="10"></path>
+    <path d="M29 41 H71" stroke="url(#logo-gradient)" stroke-width="11"></path>
+  </svg>
+<span>Axelle Viandier</span></a>
+
+        <div class="nav-links"><a href="/" data-link="">Accueil</a><a href="/projets" data-link="" aria-current="page">Projets</a><a href="/cv" data-link="">CV</a></div>
+
+        <div class="nav-actions">
+          <button id="theme-toggle" type="button" aria-label="Passer au thème sombre">☀️</button>
+          <button id="menu-toggle" class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">☰</button>
+        </div>
+      </nav>
+
+      <div id="mobile-menu" class="mobile-menu"><a href="/" data-link="">Accueil</a><a href="/projets" data-link="" aria-current="page">Projets</a><a href="/cv" data-link="">CV</a></div>
+    </header>
+
+    <main id="main" tabindex="-1"><div class="page">
+      <article class="project-page">
+        
+    <a class="btn back-btn" href="/projets" data-link="">
+      ← Retour aux projets
+    </a>
+  
+
+        <header class="project-header">
+          
+      <img class="project-cover" src="/images/logo_tyradex.webp" alt="" width="256" height="256" loading="lazy">
+    
+          <div>
+            <h1 class="project-title">Tyradex</h1>
+            <p class="project-desc">Interface Python pour l'API web Tyradex, qui fournit les données des Pokémon.</p>
+          </div>
+        </header>
+
+        <ul class="tags" aria-label="Technologies"><li class="tag">Python</li><li class="tag">Bibliothèque</li><li class="tag">PyPI</li><li class="tag">API REST</li></ul>
+
+        
+              <section class="project-section">
+                <h2>Liens</h2>
+                <div class="project-links">
+        <a class="btn" href="https://pypi.org/project/Tyradex/" target="_blank" rel="noopener noreferrer">
+          PyPI ↗
+        </a>
+      
+        <a class="btn" href="https://github.com/PicselVaot/Tyradex" target="_blank" rel="noopener noreferrer">
+          GitHub ↗
+        </a>
+      </div>
+              </section>
+            
+
+        
+
+        
+              <section class="project-section">
+                <h2>Documentation</h2>
+                <div id="project-readme" class="project-readme" aria-live="polite"><div align="center"><p><a href="https://tyradex.app/" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/PicselVaot/Tyradex/refs/heads/images/logo.png" alt="Logo Pokémon" loading="lazy"></a></p>
+<h3>Tyradex for Python</h3>
+<p><a href="https://github.com/PicselVaot/Tyradex" title="Go to GitHub repo" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/static/v1?label=PicselVaot&amp;message=Tyradex&amp;color=yellow&amp;logo=github" alt="PicselVaot - Tyradex" loading="lazy"></a>
+<a href="https://github.com/PicselVaot/Tyradex/releases/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/github/tag/PicselVaot/Tyradex?include_prereleases=&amp;sort=semver&amp;color=orange" alt="GitHub tag" loading="lazy"></a>
+<a href="https://github.com/PicselVaot/Tyradex" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/github/stars/PicselVaot/Tyradex?style=social" alt="stars - Tyradex" loading="lazy"></a>
+<a href="https://github.com/PicselVaot/Tyradex" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/github/forks/PicselVaot/Tyradex?style=social" alt="forks - Tyradex" loading="lazy"></a></p>
+<p><a href="https://badge.fury.io/py/Tyradex" target="_blank" rel="noopener noreferrer"><img src="https://badge.fury.io/py/Tyradex.svg" alt="PyPI version" loading="lazy"></a>
+<a href="https://pypi.org/project/Tyradex" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/pypi/pyversions/Tyradex.svg" alt="Supported Versions" loading="lazy"></a></p>
+<hr>
+<p><a href="https://github.com/PicselVaot/Tyradex/blob/V1.x.x/README.md" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Click_for_README-English-red" alt="Click for README - English" loading="lazy"></a></p>
+<hr>
+</div><h3>Entrée en la matière</h3>
+<p>Ce script Python interagit avec l'<a href="https://tyradex.app/" target="_blank" rel="noopener noreferrer">API Tyradex</a> pour récupérer des informations détaillées sur les
+Pokémon, leur génération et leurs types. Il est conçu pour faciliter l'accès à des informations pour chaque Pokémon ou
+type telles que l'ID Pokédex, la génération, la catégorie, les statistiques, etc...<br>Le script est organisé en classes représentant différents aspects des données Pokémon et inclut des fonctions permettant
+d'obtenir les informations de façon claire et optimisée.</p>
+<h3>Comment l'utiliser</h3>
+<h4>Installation</h4>
+<ul>
+<li>Unix/ macOS : <code>python3 -m pip install --upgrade Tyradex</code></li>
+<li>Windows : <code>py -m pip install --upgrade Tyradex</code></li>
+<li></li>
+</ul>
+<h4>Interface Librairie</h4>
+<p>La librairie Tyradex pour Python propose une interface simple et intuitive pour une utilisation dans vos différents
+projets.<br>→ <a href="https://github.com/PicselVaot/Tyradex/wiki/Labrary-Interface" target="_blank" rel="noopener noreferrer">Comment utiliser la librairie ?</a></p>
+<h4>Interface en ligne de commande</h4>
+<p>Cette librairie possède également une interface en ligne de commande renvoyer les données json brut de l'API en
+conservant l'avantage du cache de l'adaptation Python.<br>→ <a href="https://github.com/PicselVaot/Tyradex/wiki/Command-Line-Interface" target="_blank" rel="noopener noreferrer">Comment utiliser la CLI ?</a></p>
+<h3>Dépendance</h3>
+<p>Cette librairie utilise les dépendances</p>
+<ul>
+<li><a href="https://requests.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer">requests</a> créé par <a href="https://github.com/kennethreitz" target="_blank" rel="noopener noreferrer">Kenneth Reitz</a></li>
+<li><a href="https://github.com/PicselVaot/Pratik" target="_blank" rel="noopener noreferrer">pratik</a> créé par <a href="https://github.com/PicselVaot" target="_blank" rel="noopener noreferrer">PicselVaot</a></li>
+</ul>
+<h3>Référence de l'API</h3>
+<ul>
+<li>Le script interagit avec l'API Tyradex hébergée sur <a href="https://tyradex.app/api/v1/" target="_blank" rel="noopener noreferrer">https://tyradex.app/api/v1/</a>.</li>
+<li>Consultez la <a href="https://tyradex.app/docs" target="_blank" rel="noopener noreferrer">documentation de l'API</a> pour plus de détails sur les points d'extrémité
+disponibles et la structure des données.</li>
+</ul>
+<h3>Contributeurs</h3>
+<h5>API créée par</h5>
+<ul>
+<li><a href="https://github.com/Yarkis01" target="_blank" rel="noopener noreferrer">Yarkis01</a></li>
+<li><a href="https://github.com/Ashzuu" target="_blank" rel="noopener noreferrer">Ashzuu</a></li>
+</ul>
+<h5>Adaptation Python par</h5>
+<ul>
+<li><a href="https://github.com/PicselVaot" target="_blank" rel="noopener noreferrer">PicselVaot</a></li>
+</ul>
+<h3>Licence</h3>
+<p>Ce projet est sous licence <a href="https://github.com/PicselVaot/Tyradex/blob/V1.x.x/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>.</p>
+</div>
+              </section>
+            
+
+        
+    <a class="btn back-btn" href="/projets" data-link="">
+      ← Retour aux projets
+    </a>
+  
+      </article>
+    </div></main>
+
+    <footer class="site-footer">
+      <div class="footer-info">
+        <p>© 2026 Axelle Viandier · <a href="https://art.picselvaot.fr">Créations ↗</a> · <a href="/mentions-legales" data-link="">Mentions légales</a> <a class="footer-coffee" href="/coffee" rel="nofollow" title="Un café ?" aria-label="Demander un café">☕</a></p>
+        <p class="footer-version" title="Version en ligne (dernier commit)"></p>
+      </div>
+      <div class="footer-links">
+    <a href="mailto:picselvaot@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/axelle-viandier/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    <a href="https://github.com/PicselVaot" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <a href="https://www.instagram.com/picsel._/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+    <a href="https://soundcloud.com/picsel_vaot" target="_blank" rel="noopener noreferrer">SoundCloud ↗</a>
+  </div>
+    </footer>
+  </div>
+  
+
+</body></html>

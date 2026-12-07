@@ -1,0 +1,69 @@
+Options -Indexes
+
+# ===== HTTPS =====
+# (Le test X-Forwarded-Proto évite une boucle si l'hébergeur termine le TLS en amont.)
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# ===== PAGES PRÉ-RENDUES (voir commun/prerender.mjs) =====
+# /chemin → chemin.html (ex. /projets/pratik → projets/pratik.html).
+# Pas de « / » ajouté aux dossiers : un chemin est une page, pas un dossier.
+DirectorySlash Off
+ErrorDocument 404 /404.html
+
+
+# Easter egg HTCPCP (RFC 2324) : pas de café ici → 418 I'm a teapot (via PHP).
+RewriteRule ^(teapot|tea-?pot|th.{1,2}i.{1,2}re|tea|the|th.{1,2}|co?f+e+|caf+.{0,2}|kawa|e[sx]presso|latte|cappuccino|brew|htcpcp|418(\.html)?)$ teapot.php [NC,L]
+
+# Adresse avec « / » final (sauf la racine) → sans, en redirection permanente.
+RewriteCond %{REQUEST_URI} ^/(.+)/$
+RewriteRule ^ https://%{HTTP_HOST}/%1 [R=301,L]
+
+# /index.html → / ; ancienne adresse en .html → adresse propre.
+# (THE_REQUEST : seulement ce que le visiteur a demandé, pas les réécritures internes.)
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+RewriteRule ^ https://%{HTTP_HOST}/ [R=301,L]
+RewriteCond %{THE_REQUEST} \s/([^?\s]+)\.html[\s?]
+RewriteCond %1 !^404$
+RewriteRule ^ https://%{HTTP_HOST}/%1 [R=301,L]
+
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]
+
+# Tout le reste qui n'existe pas : vrai 404 (page /404.html, marquée noindex).
+
+# ===== COMPRESSION =====
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript application/json image/svg+xml application/xml
+</IfModule>
+
+<IfModule mod_headers.c>
+  # ===== SÉCURITÉ =====
+  # HTTPS imposé par le navigateur pendant 1 an (après la 1re visite).
+  Header always set Strict-Transport-Security "max-age=31536000"
+  # Ne pas annoncer la version de PHP.
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+  # ===== CACHE =====
+  # Fichiers générés par Vite (nom hashé, ex. index-Beui0lJe.js) : cache 1 an.
+  <FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Images, icônes, CV : 1 semaine.
+  <FilesMatch "\.(webp|png|svg|pdf)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+
+  # index.html : toujours revalider pour voir les nouvelles versions.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
